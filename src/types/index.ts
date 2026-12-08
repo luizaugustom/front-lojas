@@ -325,6 +325,8 @@ export interface CreateSaleDto {
   forceMockNfce?: boolean;
   /** Se true, força cupom não fiscal */
   forceNonFiscal?: boolean;
+  /** Tipo de documento fiscal. Ignorado se emitOnlyNfe da empresa. Padrão: nfce */
+  documentType?: 'nfce' | 'nfe';
 }
 
 // Exchange Types

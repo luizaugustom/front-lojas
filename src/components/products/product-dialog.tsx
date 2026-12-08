@@ -36,6 +36,7 @@ import { productApi, managerApi } from '@/lib/api-endpoints';
 import type { Product, CreateProductDto } from '@/types';
 import { useDeviceStore } from '@/store/device-store';
 import { NCMSearchModal } from './ncm-search-modal';
+import { CategoryCombobox } from './category-combobox';
 import {
   ACCEPTED_IMAGE_STRING,
   validateImageFile,
@@ -736,7 +737,19 @@ export function ProductDialog({ open, onClose, product, companyIdForCreate }: Pr
 
             <div className="space-y-2">
               <Label htmlFor="category" className="text-foreground">Categoria</Label>
-              <Input id="category" {...register('category')} disabled={loading} className="text-foreground" />
+              <Controller
+                name="category"
+                control={control}
+                render={({ field }) => (
+                  <CategoryCombobox
+                    id="category"
+                    value={field.value || ''}
+                    onChange={field.onChange}
+                    disabled={loading}
+                    companyId={companyIdForCreate}
+                  />
+                )}
+              />
               {errors.category && (
                 <p className="text-sm text-destructive">{errors.category.message}</p>
               )}

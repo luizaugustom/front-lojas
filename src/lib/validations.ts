@@ -103,7 +103,7 @@ export const loginSchema = z.object({
 // Product Schemas
 export const productSchema = z.object({
   name: z.string().min(2, 'Nome deve ter no mínimo 2 caracteres').max(255),
-  barcode: z.string().min(8, 'Código de barras inválido').max(20),
+  barcode: z.string().min(1, 'Código de barras é obrigatório').max(255),
   price: z.number().positive('Preço deve ser positivo'),
   costPrice: z.number().positive('Preço de custo deve ser positivo').optional(),
   stockQuantity: z.number().min(0, 'Quantidade não pode ser negativa'),
@@ -132,7 +132,7 @@ export const productSchema = z.object({
 export const productFormSchema = z.object({
   id: z.string().optional(), // Aceita qualquer formato de ID
   name: z.string().min(2, 'Nome deve ter no mínimo 2 caracteres').max(255),
-  barcode: z.string().min(8, 'Código de barras inválido').max(20),
+  barcode: z.string().min(1, 'Código de barras é obrigatório').max(255),
   price: z.number().positive('Preço deve ser positivo'),
   costPrice: z.number().positive('Preço de custo deve ser positivo').optional(),
   stockQuantity: z.number().min(0, 'Quantidade não pode ser negativa'),

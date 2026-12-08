@@ -109,9 +109,28 @@ export const productApi = {
 
   /**
    * GET /product/categories
-   * Roles: ADMIN, COMPANY, SELLER - Retorna categorias distintas
+   * Roles: ADMIN, COMPANY, SELLER, MANAGER - Listar categorias
    */
-  categories: () => api.get('/product/categories'),
+  categories: (params?: { companyId?: string }) =>
+    api.get('/product/categories', { params }),
+  /**
+   * POST /product/categories
+   * Roles: ADMIN, COMPANY, MANAGER - Criar categoria
+   */
+  createCategory: (data: { name: string }, params?: { companyId?: string }) =>
+    api.post('/product/categories', data, { params }),
+  /**
+   * PATCH /product/categories/:id
+   * Roles: ADMIN, COMPANY, MANAGER - Renomear categoria
+   */
+  updateCategory: (id: string, data: { name: string }, params?: { companyId?: string }) =>
+    api.patch(`/product/categories/${id}`, data, { params }),
+  /**
+   * DELETE /product/categories/:id
+   * Roles: ADMIN, COMPANY, MANAGER - Excluir categoria
+   */
+  deleteCategory: (id: string, params?: { companyId?: string }) =>
+    api.delete(`/product/categories/${id}`, { params }),
 
   /**
    * GET /product/barcode/:barcode

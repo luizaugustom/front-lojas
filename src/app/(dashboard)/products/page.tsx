@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Plus, Search, HelpCircle, Download, ChevronDown, FileSpreadsheet, FileText } from 'lucide-react';
+import { Plus, Search, HelpCircle, Download, ChevronDown, FileSpreadsheet, FileText, Tags } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import * as XLSX from 'xlsx';
 import { jsPDF } from 'jspdf';
@@ -24,6 +24,7 @@ import { ProductLossDialog } from '@/components/product-losses/product-loss-dial
 import { StockAddDialog } from '@/components/stock/stock-add-dialog';
 
 const ProductDialog = dynamic(() => import('@/components/products/product-dialog').then((m) => ({ default: m.ProductDialog })), { ssr: false });
+import { CategoriesManagementModal } from '@/components/products/categories-management-modal';
 import { ProductFilters } from '@/components/products/product-filters';
 import { applyProductFilters, getActiveFiltersCount, type ProductFilters as ProductFiltersType } from '@/lib/productFilters';
 import type { Product, PlanUsageStats } from '@/types';
@@ -40,6 +41,7 @@ export default function ProductsPage() {
   const { queryKeyPart } = useDateRange();
   const [search, setSearch] = useState('');
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [categoriesModalOpen, setCategoriesModalOpen] = useState(false);
   const [lossDialogOpen, setLossDialogOpen] = useState(false);
   const [stockAddDialogOpen, setStockAddDialogOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -504,18 +506,28 @@ export default function ProductsPage() {
             </DropdownMenu>
           )}
           {canManageProducts && (
-          <Button 
-            onClick={handleCreate}
-            disabled={
-              isGestor ? !selectedCompanyId : (planUsage?.usage.products.max ? planUsage.usage.products.current >= planUsage.usage.products.max : false)
-            }
-          >
-            <Plus className="mr-2 h-4 w-4" />
-            Novo Produto
-            {planUsage?.usage.products.percentage != null && planUsage.usage.products.percentage >= 90 && (
-              <AlertTriangle className="ml-2 h-4 w-4 text-yellow-500" />
-            )}
-          </Button>
+            <>
+              <Button
+                variant="outline"
+                onClick={() => setCategoriesModalOpen(true)}
+                disabled={isGestor && !selectedCompanyId}
+              >
+                <Tags className="mr-2 h-4 w-4" />
+                Categorias
+              </Button>
+              <Button
+                onClick={handleCreate}
+                disabled={
+                  isGestor ? !selectedCompanyId : (planUsage?.usage.products.max ? planUsage.usage.products.current >= planUsage.usage.products.max : false)
+                }
+              >
+                <Plus className="mr-2 h-4 w-4" />
+                Novo Produto
+                {planUsage?.usage.products.percentage != null && planUsage.usage.products.percentage >= 90 && (
+                  <AlertTriangle className="ml-2 h-4 w-4 text-yellow-500" />
+                )}
+              </Button>
+            </>
           )}
         </div>
       </div>
@@ -562,12 +574,19 @@ export default function ProductsPage() {
       />
 
       {canManageProducts && (
-        <ProductDialog
-          open={dialogOpen}
-          onClose={handleClose}
-          product={selectedProduct}
-          companyIdForCreate={isGestor ? selectedCompanyId || undefined : undefined}
-        />
+        <>
+          <ProductDialog
+            open={dialogOpen}
+            onClose={handleClose}
+            product={selectedProduct}
+            companyIdForCreate={isGestor ? selectedCompanyId || undefined : undefined}
+          />
+          <CategoriesManagementModal
+            open={categoriesModalOpen}
+            onOpenChange={setCategoriesModalOpen}
+            companyId={isGestor ? selectedCompanyId || undefined : undefined}
+          />
+        </>
       )}
       <ProductLossDialog
         open={lossDialogOpen}
