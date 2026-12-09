@@ -7,7 +7,7 @@
   "rewrites": [
     {
       "source": "/api-backend/:path*",
-      "destination": "https://api.montshop.app/:path*"
+      "destination": "https://api-montshop-icde3.ondigitalocean.app/:path*"
     }
   ],
   "headers": [
@@ -40,7 +40,7 @@
   "env": {
     "NEXT_PUBLIC_APP_ENV": "production",
     "NEXT_PUBLIC_USE_API_PROXY": "true",
-    "API_REWRITE_TARGET": "https://api.montshop.app",
+    "API_REWRITE_TARGET": "https://api-montshop-icde3.ondigitalocean.app",
     "NEXT_PUBLIC_PUBLIC_SITE_URL": "https://montshop.montsoftwares.com"
   }
 }

@@ -5,7 +5,7 @@
  * CORS com withCredentials. No servidor (SSR) usamos a URL direta da API.
  */
 const API_PROXY_PATH = '/api-backend';
-const DEFAULT_DIRECT_API = 'https://api.montshop.app';
+const DEFAULT_DIRECT_API = 'https://api-montshop-icde3.ondigitalocean.app';
 
 function getConfiguredDirectUrl(): string {
   return (
