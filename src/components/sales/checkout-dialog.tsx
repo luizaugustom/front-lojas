@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'react-hot-toast';
-import { Trash2, Plus, AlertTriangle, X } from 'lucide-react';
+import { Trash2, Plus, AlertTriangle, X, ChevronDown, ChevronUp } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -123,6 +123,7 @@ export function CheckoutDialog({ open, onClose, initialClient, onSaleCreated }: 
   const [customerSearchResults, setCustomerSearchResults] = useState<Customer[]>([]);
   const [customerSearchLoading, setCustomerSearchLoading] = useState(false);
   const [customerSearchOpen, setCustomerSearchOpen] = useState(false);
+  const [cscWarningExpanded, setCscWarningExpanded] = useState(false);
   const { items, discount, getTotal, getSubtotal, clearCart } = useCartStore();
   const { user, isAuthenticated, api } = useAuth();
 
@@ -226,6 +227,7 @@ export function CheckoutDialog({ open, onClose, initialClient, onSaleCreated }: 
       setCustomerSearchTerm('');
       setCustomerSearchResults([]);
       setCustomerSearchOpen(false);
+      setCscWarningExpanded(false);
     }
   }, [open]);
 
@@ -1314,20 +1316,30 @@ export function CheckoutDialog({ open, onClose, initialClient, onSaleCreated }: 
 
           {/* ATO DIAT 38/2020 — Art. 14: alerta proativo de CSC faltando */}
           {isCompany && hasValidFiscalConfig !== false && (!fiscalConfig?.csc || !fiscalConfig?.idTokenCsc) && (
-            <div className="rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 p-4">
-              <div className="flex items-start gap-3">
-                <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400 mt-0.5 flex-shrink-0" />
-                <div className="flex-1">
-                  <h4 className="text-sm font-semibold text-red-800 dark:text-red-200 mb-1">
-                    CSC não configurado — NFC-e pode falhar
-                  </h4>
-                  <p className="text-sm text-red-700 dark:text-red-300">
-                    O Código de Segurança do Contribuinte (CSC) e/ou ID do Token CSC não estão
-                    cadastrados. Sem eles, o QR Code da NFC-e não é gerado pela SEFAZ.
-                    Configure em <strong>Configurações → Dados Fiscais</strong> antes de emitir.
-                  </p>
-                </div>
-              </div>
+            <div className="rounded border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 px-2 py-1">
+              <button
+                type="button"
+                onClick={() => setCscWarningExpanded((v) => !v)}
+                className="flex w-full items-center gap-1.5 text-left"
+                aria-expanded={cscWarningExpanded}
+              >
+                <AlertTriangle className="h-3 w-3 text-red-600 dark:text-red-400 flex-shrink-0" />
+                <span className="flex-1 text-[11px] font-medium text-red-800 dark:text-red-200 truncate">
+                  CSC não configurado — NFC-e pode falhar
+                </span>
+                {cscWarningExpanded ? (
+                  <ChevronUp className="h-3 w-3 text-red-600 dark:text-red-400 flex-shrink-0" />
+                ) : (
+                  <ChevronDown className="h-3 w-3 text-red-600 dark:text-red-400 flex-shrink-0" />
+                )}
+              </button>
+              {cscWarningExpanded && (
+                <p className="mt-1 pl-[18px] text-[11px] leading-snug text-red-700 dark:text-red-300">
+                  O Código de Segurança do Contribuinte (CSC) e/ou ID do Token CSC não estão
+                  cadastrados. Sem eles, o QR Code da NFC-e não é gerado pela SEFAZ.
+                  Configure em <strong>Configurações → Dados Fiscais</strong> antes de emitir.
+                </p>
+              )}
             </div>
           )}
 
