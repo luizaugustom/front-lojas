@@ -45,7 +45,7 @@ export interface CatalogoSettingsProps {
 }
 
 const PUBLIC_SITE_URL = (
-  process.env.NEXT_PUBLIC_PUBLIC_SITE_URL || 'https://montshop.app'
+  process.env.NEXT_PUBLIC_PUBLIC_SITE_URL || 'https://montshop.montsoftwares.com'
 ).replace(/\/+$/, '');
 
 const withPublicSiteUrl = (path?: string | null) => {
